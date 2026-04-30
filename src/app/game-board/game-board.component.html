@@ -1,0 +1,19 @@
+<div class="game-board-container">
+  <div class="game-board">
+    <div class="board-row" *ngFor="let row of board; let rowIndex = index">
+      <div class="cell" *ngFor="let cell of row; let colIndex = index"
+           [ngClass]="getCellClass(cell)">
+      </div>
+    </div>
+  </div>
+  
+  <!-- Game Over Overlay -->
+  <div class="game-over-overlay" *ngIf="gameOver">
+    <div class="game-over-content">
+      <h2>Koniec gry</h2>
+      <p>Wynik: {{ score }}</p>
+      <p>Poziom: {{ level }}</p>
+      <button (click)="gameService.startGame()">Graj ponownie</button>
+    </div>
+  </div>
+</div>

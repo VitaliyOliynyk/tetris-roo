@@ -1,0 +1,75 @@
+.score-panel {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 2px solid #00ffff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+  text-align: left;
+  backdrop-filter: blur(5px);
+}
+
+.score-item {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.score-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.score-item label {
+  display: block;
+  color: #00ffff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  text-shadow: 0 0 5px #00ffff;
+}
+
+.score-item .value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 0 10px #ffffff;
+  animation: glow-text 2s infinite alternate;
+}
+
+@keyframes glow-text {
+  from {
+    text-shadow: 0 0 5px #ffffff, 0 0 10px #ffffff;
+  }
+  to {
+    text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  }
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+  .score-panel {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+  }
+  
+  .score-item {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+    border-right: 1px solid rgba(0, 255, 255, 0.3);
+    padding-right: 15px;
+    text-align: center;
+  }
+  
+  .score-item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+  
+  .score-item .value {
+    font-size: 1.5rem;
+  }
+}

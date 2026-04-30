@@ -1,0 +1,279 @@
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(10, 30px);
+  grid-template-rows: repeat(20, 30px);
+  gap: 1px;
+  background-color: #000000;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+  margin: 20px auto;
+}
+
+.cell {
+  width: 30px;
+  height: 30px;
+  background-color: #000000;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.cell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.cell:hover::after {
+  transform: translateX(100%);
+}
+
+/* Tetromino colors with neon glow */
+.cell-i {
+  background-color: #00ffff;
+  box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+  animation: pulse 2s infinite;
+}
+
+.cell-o {
+  background-color: #ffff00;
+  box-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 15px #ffff00;
+  animation: pulse 2s infinite;
+}
+
+.cell-t {
+  background-color: #800080;
+  box-shadow: 0 0 5px #800080, 0 0 10px #800080, 0 0 15px #800080;
+  animation: pulse 2s infinite;
+}
+
+.cell-s {
+  background-color: #008000;
+  box-shadow: 0 0 5px #008000, 0 0 10px #008000, 0 0 15px #008000;
+  animation: pulse 2s infinite;
+}
+
+.cell-z {
+  background-color: #ff0000;
+  box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000;
+  animation: pulse 2s infinite;
+}
+
+.cell-j {
+  background-color: #0000ff;
+  box-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 15px #0000ff;
+  animation: pulse 2s infinite;
+}
+
+.cell-l {
+  background-color: #ffa500;
+  box-shadow: 0 0 5px #ffa500, 0 0 10px #ffa500, 0 0 15px #ffa500;
+  animation: pulse 2s infinite;
+}
+
+.cell-empty {
+  background-color: #000000;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+  }
+  50% {
+    box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  }
+  100% {
+    box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+  }
+}
+
+/* Different animations for different colors */
+.cell-o {
+  animation-name: pulse-yellow;
+}
+
+.cell-t {
+  animation-name: pulse-purple;
+}
+
+.cell-s {
+  animation-name: pulse-green;
+}
+
+.cell-z {
+  animation-name: pulse-red;
+}
+
+.cell-j {
+  animation-name: pulse-blue;
+}
+
+.cell-l {
+  animation-name: pulse-orange;
+}
+
+@keyframes pulse-yellow {
+  0% {
+    box-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 15px #ffff00;
+  }
+  50% {
+    box-shadow: 0 0 10px #ffff00, 0 0 20px #ffff00, 0 0 30px #ffff00;
+  }
+  100% {
+    box-shadow: 0 0 5px #ffff00, 0 0 10px #ffff00, 0 0 15px #ffff00;
+  }
+}
+
+@keyframes pulse-purple {
+  0% {
+    box-shadow: 0 0 5px #800080, 0 0 10px #800080, 0 0 15px #800080;
+  }
+  50% {
+    box-shadow: 0 0 10px #800080, 0 0 20px #800080, 0 0 30px #800080;
+  }
+  100% {
+    box-shadow: 0 0 5px #800080, 0 0 10px #800080, 0 0 15px #800080;
+  }
+}
+
+@keyframes pulse-green {
+  0% {
+    box-shadow: 0 0 5px #008000, 0 0 10px #008000, 0 0 15px #008000;
+  }
+  50% {
+    box-shadow: 0 0 10px #008000, 0 0 20px #008000, 0 0 30px #008000;
+  }
+  100% {
+    box-shadow: 0 0 5px #008000, 0 0 10px #008000, 0 0 15px #008000;
+  }
+}
+
+@keyframes pulse-red {
+  0% {
+    box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000;
+  }
+  50% {
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px #ff0000;
+  }
+  100% {
+    box-shadow: 0 0 5px #ff0000, 0 0 10px #ff0000, 0 0 15px #ff0000;
+  }
+}
+
+@keyframes pulse-blue {
+  0% {
+    box-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 15px #0000ff;
+  }
+  50% {
+    box-shadow: 0 0 10px #0000ff, 0 0 20px #0000ff, 0 0 30px #0000ff;
+  }
+  100% {
+    box-shadow: 0 0 5px #0000ff, 0 0 10px #0000ff, 0 0 15px #0000ff;
+  }
+}
+
+@keyframes pulse-orange {
+  0% {
+    box-shadow: 0 0 5px #ffa500, 0 0 10px #ffa500, 0 0 15px #ffa500;
+  }
+  50% {
+    box-shadow: 0 0 10px #ffa500, 0 0 20px #ffa500, 0 0 30px #ffa500;
+  }
+  100% {
+    box-shadow: 0 0 5px #ffa500, 0 0 10px #ffa500, 0 0 15px #ffa500;
+  }
+}
+
+/* Game Over Overlay */
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  color: #00ffff;
+  text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+}
+
+.game-over-content {
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 30px;
+  border-radius: 15px;
+  border: 2px solid #00ffff;
+  box-shadow: 0 0 20px #00ffff;
+}
+
+.game-over-content h2 {
+  margin-top: 0;
+  font-size: 2.5rem;
+}
+
+.game-over-content p {
+  font-size: 1.5rem;
+  margin: 10px 0;
+}
+
+.game-over-content button {
+  background: linear-gradient(45deg, #00ffff, #00ff00);
+  color: #000000;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff, 0 0 15px #00ffff;
+}
+
+.game-over-content button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+}
+
+.game-over-content button:active {
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 480px) {
+  .game-board {
+    grid-template-columns: repeat(10, 20px);
+    grid-template-rows: repeat(20, 20px);
+  }
+  
+  .cell {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .game-over-content h2 {
+    font-size: 2rem;
+  }
+  
+  .game-over-content p {
+    font-size: 1.2rem;
+  }
+  
+  .game-over-content button {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+}
