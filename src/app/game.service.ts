@@ -26,18 +26,19 @@ export class GameService {
   private currentPosition: Position = { row: 0, col: 0 };
   private nextTetromino: Tetromino | null = null;
   private gameOver = false;
+  private paused = false;
   private score = 0;
   private level = 1;
   private linesCleared = 0;
 
   private tickSubscription: Subscription | null = null;
 
-  // Observable streams for components to subscribe to
   private boardState = new BehaviorSubject<number[][]>(this.emptyBoard());
   private scoreState = new BehaviorSubject<number>(this.score);
   private levelState = new BehaviorSubject<number>(this.level);
   private linesClearedState = new BehaviorSubject<number>(this.linesCleared);
   private gameOverState = new BehaviorSubject<boolean>(this.gameOver);
+  private pausedState = new BehaviorSubject<boolean>(this.paused);
   private nextTetrominoState = new BehaviorSubject<Tetromino | null>(this.nextTetromino);
 
   readonly board$ = this.boardState.asObservable();
@@ -45,6 +46,7 @@ export class GameService {
   readonly level$ = this.levelState.asObservable();
   readonly linesCleared$ = this.linesClearedState.asObservable();
   readonly gameOver$ = this.gameOverState.asObservable();
+  readonly paused$ = this.pausedState.asObservable();
   readonly nextTetromino$ = this.nextTetrominoState.asObservable();
 
   private readonly TETROMINOES: Record<string, Tetromino> = {
@@ -251,7 +253,7 @@ export class GameService {
   }
 
   moveDown(): void {
-    if (this.gameOver) return;
+    if (this.gameOver || this.paused) return;
     const newPos = { row: this.currentPosition.row + 1, col: this.currentPosition.col };
     if (!this.checkCollision(this.currentTetromino, newPos)) {
       this.currentPosition = newPos;
@@ -263,7 +265,7 @@ export class GameService {
   }
 
   moveLeft(): void {
-    if (this.gameOver) return;
+    if (this.gameOver || this.paused) return;
     const newPos = { row: this.currentPosition.row, col: this.currentPosition.col - 1 };
     if (!this.checkCollision(this.currentTetromino, newPos)) {
       this.currentPosition = newPos;
@@ -272,7 +274,7 @@ export class GameService {
   }
 
   moveRight(): void {
-    if (this.gameOver) return;
+    if (this.gameOver || this.paused) return;
     const newPos = { row: this.currentPosition.row, col: this.currentPosition.col + 1 };
     if (!this.checkCollision(this.currentTetromino, newPos)) {
       this.currentPosition = newPos;
@@ -281,7 +283,7 @@ export class GameService {
   }
 
   rotate(): void {
-    if (this.gameOver || !this.currentTetromino) return;
+    if (this.gameOver || this.paused || !this.currentTetromino) return;
     // Create a rotated shape (transpose then reverse rows)
     const shape = this.currentTetromino.shape;
     const rotated = shape[0].map((_, colIndex) =>
@@ -333,7 +335,7 @@ export class GameService {
   }
 
   hardDrop(): void {
-    if (this.gameOver) return;
+    if (this.gameOver || this.paused) return;
     let dropDistance = 0;
     while (!this.checkCollision(this.currentTetromino, {
       row: this.currentPosition.row + dropDistance + 1,
@@ -375,10 +377,12 @@ export class GameService {
     this.level = 1;
     this.linesCleared = 0;
     this.gameOver = false;
+    this.paused = false;
     this.scoreState.next(this.score);
     this.levelState.next(this.level);
     this.linesClearedState.next(this.linesCleared);
     this.gameOverState.next(this.gameOver);
+    this.pausedState.next(this.paused);
     this.spawnNextTetromino();
     this.spawnTetromino();
     this.updateBoardState();
@@ -386,12 +390,31 @@ export class GameService {
   }
 
   pauseGame(): void {
+    this.paused = true;
+    this.pausedState.next(true);
     this.stopTick();
   }
 
   resumeGame(): void {
     if (!this.gameOver) {
+      this.paused = false;
+      this.pausedState.next(false);
       this.startTick();
+    }
+  }
+
+  toggle(): void {
+    if (this.gameOver) return;
+    if (this.paused) {
+      this.resumeGame();
+    } else {
+      this.pauseGame();
+    }
+  }
+
+  restart(): void {
+    if (this.gameOver) {
+      this.startGame();
     }
   }
 }

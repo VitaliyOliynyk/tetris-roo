@@ -8,6 +8,13 @@
     </div>
     <div class="game-board-wrapper">
       <app-game-board></app-game-board>
+
+      <div class="pause-overlay" *ngIf="paused">
+        <div class="pause-content">
+          <h2>PAUZA</h2>
+          <p>Naciśnij <kbd>P</kbd> aby kontynuować</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>

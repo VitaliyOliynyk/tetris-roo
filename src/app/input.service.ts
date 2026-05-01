@@ -27,13 +27,21 @@ export class InputService implements OnDestroy {
           this.gameService.moveRight();
           break;
         case 'ArrowDown':
-          this.gameService.moveDown(); // Soft drop
+          this.gameService.moveDown();
           break;
         case 'ArrowUp':
           this.gameService.rotate();
           break;
         case ' ':
           this.gameService.hardDrop();
+          break;
+        case 'p':
+        case 'P':
+          this.gameService.toggle();
+          break;
+        case 'r':
+        case 'R':
+          this.gameService.restart();
           break;
       }
     });

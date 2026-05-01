@@ -1,18 +1,30 @@
+.game-board-container {
+  position: relative;
+  display: inline-block;
+}
+
 .game-board {
-  display: grid;
-  grid-template-columns: repeat(10, 30px);
-  grid-template-rows: repeat(20, 30px);
+  display: flex;
+  flex-direction: column;
   gap: 1px;
-  background-color: #000000;
+  background-color: #111111;
   border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
   margin: 20px auto;
 }
 
+.board-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1px;
+  background-color: #111111;
+}
+
 .cell {
   width: 30px;
   height: 30px;
+  flex-shrink: 0;
   background-color: #000000;
   border: 1px solid rgba(0, 255, 255, 0.2);
   transition: all 0.2s ease;
